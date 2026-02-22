@@ -1,0 +1,9 @@
+
+{
+  "appId": "com.ayovision.app",
+  "appName": "AyoVision",
+  "webDir": "dist",
+  "server": {
+    "androidScheme": "https"
+  }
+}

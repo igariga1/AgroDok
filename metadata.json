@@ -1,0 +1,8 @@
+{
+  "name": "AgroDok",
+  "description": "Advanced crop disease detection and analysis platform using computer vision and generative AI, prioritizing diagnostic accuracy.",
+  "requestFramePermissions": [
+    "camera",
+    "geolocation"
+  ]
+}

@@ -1,0 +1,158 @@
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+    <meta name="theme-color" content="#298666" />
+    <meta name="description" content="AI-powered crop disease detection and analysis for precision agriculture.">
+    
+    <!-- PWA / Mobile Manifest -->
+    <link rel="manifest" href="/manifest.json" />
+    <link rel="apple-touch-icon" href="https://cdn-icons-png.flaticon.com/512/628/628283.png" />
+    
+    <title>AyoVision - Precision Crop Pathology</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              agri: {
+                50: '#f2fcf5',
+                100: '#e1f8e8',
+                200: '#c3eed4',
+                300: '#95deba',
+                400: '#5fc49b',
+                500: '#39a780',
+                600: '#298666',
+                700: '#236b53',
+                800: '#1f5543',
+                900: '#1a4639',
+              },
+              earth: {
+                50: '#fdf8f6',
+                100: '#fcf1eb',
+                200: '#fae0d3',
+                300: '#f5c8b0',
+                400: '#eeaa85',
+                500: '#e98b5d',
+                600: '#da6e3b',
+                700: '#b5542b',
+                800: '#934527',
+                900: '#763a23',
+              }
+            },
+            fontFamily: {
+              sans: ['Inter', 'system-ui', 'sans-serif'],
+            },
+            animation: {
+              'slide-up': 'slideUp 0.3s ease-out',
+              'fade-in': 'fadeIn 0.3s ease-out',
+            },
+            keyframes: {
+              slideUp: {
+                '0%': { transform: 'translateY(100%)' },
+                '100%': { transform: 'translateY(0)' },
+              },
+              fadeIn: {
+                '0%': { opacity: '0' },
+                '100%': { opacity: '1' },
+              }
+            }
+          }
+        }
+      }
+    </script>
+    <style>
+      @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+      body {
+        font-family: 'Inter', sans-serif;
+        background-color: #f8fafc;
+      }
+      
+      /* Print Styles for PDF Generation */
+      @media print {
+        @page { 
+          margin: 0.5cm; 
+          size: A4; 
+        }
+        
+        body { 
+          background-color: white; 
+          -webkit-print-color-adjust: exact !important; 
+          print-color-adjust: exact !important; 
+          margin: 0;
+        }
+
+        .no-print { 
+          display: none !important; 
+        }
+        
+        /* Ensure grid layouts work in print */
+        .print\:grid-cols-3 {
+          display: grid !important;
+          grid-template-columns: repeat(3, 1fr) !important;
+          gap: 1rem !important;
+        }
+
+        .print\:grid-cols-2 {
+          display: grid !important;
+          grid-template-columns: repeat(2, 1fr) !important;
+          gap: 1rem !important;
+        }
+        
+        .print\:flex-row {
+          display: flex !important;
+          flex-direction: row !important;
+        }
+
+        /* Force background colors and images to print */
+        * {
+          -webkit-print-color-adjust: exact !important;
+          print-color-adjust: exact !important;
+        }
+
+        /* Clean up UI for report */
+        .shadow-lg, .shadow-sm, .shadow-md { 
+          box-shadow: none !important; 
+        }
+        
+        .bg-gray-50 { 
+          background-color: white !important; 
+        }
+        
+        /* Prevent breaking elements across pages */
+        .break-inside-avoid { 
+          break-inside: avoid; 
+          page-break-inside: avoid; 
+        }
+        
+        img { 
+          max-width: 100%; 
+          height: auto; 
+          break-inside: avoid;
+        }
+      }
+    </style>
+  <script type="importmap">
+{
+  "imports": {
+    "react/": "https://aistudiocdn.com/react@^19.2.0/",
+    "react": "https://aistudiocdn.com/react@^19.2.0",
+    "react-dom/": "https://aistudiocdn.com/react-dom@^19.2.0/",
+    "@google/genai": "https://aistudiocdn.com/@google/genai@^1.30.0",
+    "lucide-react": "https://aistudiocdn.com/lucide-react@^0.554.0",
+    "date-fns": "https://aistudiocdn.com/date-fns@^3.6.0",
+    "uuid": "https://aistudiocdn.com/uuid@^13.0.0"
+  }
+}
+</script>
+<link rel="stylesheet" href="/index.css">
+</head>
+  <body>
+    <div id="root"></div>
+  <script type="module" src="/index.tsx"></script>
+</body>
+</html>
